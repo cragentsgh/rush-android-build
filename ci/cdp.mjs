@@ -44,6 +44,6 @@ const res = await evaluate(mode === 'persist' ? PERSIST : CHECK);
 console.log(JSON.stringify(res, null, 2));
 ws.close();
 const ok = mode === 'persist'
-  ? !!(res.stored && res.stored.startsWith('kept-'))
+  ? !!(res.stored && res.stored.startsWith('kept-')) && res.keys.includes('colorRush.device')
   : res.canvases > 0 && res.topStatus === 200 && String(res.ws).startsWith('echo:') && res.haptic === 'function' && res.rushPause === 'function';
 if (!ok) { console.error('CHECK FAILED'); process.exit(1); }
